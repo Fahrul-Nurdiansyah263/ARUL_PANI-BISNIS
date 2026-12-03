@@ -1,0 +1,16 @@
+name: Supabase Keepalive
+on:
+  schedule:
+    - cron: '0 0 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert log
+        run: |
+          curl -X POST "${{ secrets.SUPABASE_URL }}/rest/v1/activity_log" \
+            -H "apikey: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}" \
+            -H "Content-Type: application/json" \
+            -d '{"message":"keepalive"}'
